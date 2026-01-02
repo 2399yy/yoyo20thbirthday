@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Yoyo Day!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-bg: #fdeef4;
+            --accent-pink: #f06292; /* 第一版核心粉色 */
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #fdf2f5 0%, #ffe0e9 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* 页面通用字体 */
+            font-family: 'PingFang SC', 'STHeiti', 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 背景大水印 - 视频同款年份 */
+        .bg-watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 25vw;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: bold;
+            z-index: -2;
+            white-space: nowrap;
+            letter-spacing: -10px;
+            pointer-events: none;
+        }
+
+        /* 顶部标题：回归第一版带边框的样式 */
+        .header {
+            margin: 50px 0 30px;
+            text-align: center;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        .header h1 {
+            /* 使用 Dancing Script 实现更漂亮的艺术感 */
+            font-family: 'Dancing Script', 'Zhi Mang Xing', cursive;
+            font-size: 2.8rem;
+            color: var(--accent-pink);
+            text-shadow: 2px 2px #fff;
+            border: 3px dashed var(--accent-pink); /* 第一版标志性虚线框 */
+            padding: 15px 40px;
+            border-radius: 60px;
+            background: white;
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(240, 98, 146, 0.2);
+        }
+
+        /* 背景装饰浮动元素 */
+        .deco {
+            position: fixed;
+            z-index: -1;
+            animation: floating 5s infinite ease-in-out;
+            opacity: 0.7;
+            font-size: 2rem;
+            pointer-events: none;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* 四张图网格布局 */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 20px;
+            max-width: 950px;
+        }
+
+        .card {
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            /* PNG 图片专用阴影，沿着图片轮廓产生 */
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.1));
+        }
+
+        .card:hover {
+            transform: scale(1.08) rotate(3deg);
+            z-index: 10;
+            filter: drop-shadow(0 20px 35px rgba(240, 98, 146, 0.3));
+        }
+
+        .photo {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .footer {
+            margin: 40px 0;
+            color: var(--accent-pink);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 5px 20px;
+            border-radius: 20px;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 700px) {
+            .container { grid-template-columns: 1fr; }
+            .header h1 { font-size: 1.8rem; padding: 10px 25px; }
+            .bg-watermark { font-size: 40vw; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-watermark">2026.02.25</div>
+
+    <span class="deco" style="top: 10%; left: 5%;">🧁</span>
+    <span class="deco" style="top: 25%; right: 10%; animation-delay: 1s;">✨</span>
+    <span class="deco" style="bottom: 20%; left: 10%; animation-delay: 2s;">🌸</span>
+    <span class="deco" style="bottom: 10%; right: 5%; animation-delay: 0.5s;">💗</span>
+    <span class="deco" style="top: 50%; left: 2%; font-size: 1.5rem;">🍓</span>
+
+    <div class="header">
+        <h1>✨ happy birthday! 🎂</h1>
+    </div>
+
+    <div class="container">
+        <div class="card" onclick="celebrate(event)"><img src="1.png" class="photo"></div>
+        <div class="card" onclick="celebrate(event)"><img src="2.png" class="photo"></div>
+        <div class="card" onclick="celebrate(event)"><img src="3.png" class="photo"></div>
+        <div class="card" onclick="celebrate(event)"><img src="4.png" class="photo"></div>
+    </div>
+
+    <div class="footer">Made with love • for Yoyo</div>
+
+    <script>
+        function celebrate(e) {
+            const symbols = ['💖', '✨', '🌸', '🍬', '🍭', '🍓'];
+            for (let i = 0; i < 12; i++) {
+                const p = document.createElement('div');
+                p.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+                p.style.position = 'fixed';
+                p.style.left = e.clientX + 'px';
+                p.style.top = e.clientY + 'px';
+                p.style.fontSize = '26px';
+                p.style.pointerEvents = 'none';
+                p.style.transition = 'all 1s ease-out';
+                p.style.zIndex = '1000';
+                document.body.appendChild(p);
+
+                const x = (Math.random() - 0.5) * 400;
+                const y = (Math.random() - 0.5) * 400;
+
+                setTimeout(() => {
+                    p.style.transform = `translate(${x}px, ${y}px) scale(0) rotate(360deg)`;
+                    p.style.opacity = '0';
+                }, 10);
+                setTimeout(() => p.remove(), 1000);
+            }
+        }
+    </script>
+</body>
+</html>
